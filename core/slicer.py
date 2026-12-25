@@ -284,11 +284,30 @@ def summarize_skill_compact(name: str, markdown: str, max_summary_chars: int = 1
     """Extract a clean one-line summary from a SKILL.md for low-token listings."""
     fm, body = strip_frontmatter(markdown)
     if fm:
-        desc_match = re.search(r"(?mi)^description\s*:\s*(.+)$", fm)
-        if desc_match:
+        fm_lines = fm.splitlines()
+        for i, line in enumerate(fm_lines):
+            desc_match = re.match(r"^description\s*:\s*(.*)$", line, flags=re.IGNORECASE)
+            if not desc_match:
+                continue
             raw_desc = desc_match.group(1).strip().strip("\"'")
+            # Handle YAML multi-line block scalars (>, >-, |, |-)
+            if raw_desc in ("", ">", ">-", ">+", "|", "|-", "|+"):
+                block_parts: List[str] = []
+                for next_line in fm_lines[i + 1 :]:
+                    if next_line.startswith((" ", "\t")):
+                        stripped_part = next_line.strip()
+                        if stripped_part:
+                            block_parts.append(stripped_part)
+                    elif next_line.strip() == "":
+                        continue
+                    else:
+                        break
+                raw_desc = " ".join(block_parts).strip()
             if raw_desc:
-                return raw_desc[:max_summary_chars].rstrip()
+                if len(raw_desc) > max_summary_chars:
+                    return raw_desc[: max_summary_chars - 3].rstrip() + "..."
+                return raw_desc
+            break
 
     minified = minify_prompt(body, strip_examples=True, max_code_lines=0)
     for line in minified.splitlines():

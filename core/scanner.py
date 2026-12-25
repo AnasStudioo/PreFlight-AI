@@ -73,10 +73,19 @@ CATEGORIES = (
 )
 
 _CATEGORY_KEYWORDS: Dict[str, Tuple[str, ...]] = {
+    "Creative/Media": (
+        "figma", "figcraft", "photocraft", "vectorcraft", "effectcraft", "stitch",
+        "canva", "image", "video", "audio", "ffmpeg", "blender", "3d", "shader",
+        "design", "illustration", "music", "tts", "voice", "media", "render",
+        "animation", "slide", "poster", "thumbnail", "reel", "caption", "copywriting",
+        "diagram-design", "lemo-opuscar", "taste-skill", "impeccable", "ui-ux-pro-max",
+        "ui-moments", "transitions-dev", "gsap", "react-bits", "unslop", "pdfcraft",
+        "wordcraft", "photoshop", "illustrator", "after-effects", "brand", "logo",
+    ),
     "Frontend": (
         "react", "next", "nextjs", "vue", "svelte", "angular", "tailwind", "css",
-        "html", "ui", "ux", "figma", "flutter", "swiftui", "frontend", "a11y",
-        "accessibility", "gsap", "component", "responsive", "vite", "shadcn",
+        "html", "ui", "ux", "flutter", "swiftui", "frontend", "a11y",
+        "accessibility", "component", "responsive", "vite", "shadcn",
     ),
     "Backend": (
         "api", "fastapi", "django", "flask", "express", "nest", "graphql", "rest",
@@ -89,24 +98,51 @@ _CATEGORY_KEYWORDS: Dict[str, Tuple[str, ...]] = {
         "dbt", "dataform", "notebook", "analytics", "etl", "dataset", "ml",
         "machine learning", "parquet", "csv", "schema", "warehouse", "rag",
         "chembl", "clinvar", "ensembl", "uniprot", "protein", "genomic", "rdkit",
+        "gridcraft", "spreadsheet", "excel",
     ),
     "Automation": (
         "playwright", "selenium", "puppeteer", "browser", "scrape", "webhook",
         "cron", "schedule", "workflow", "zapier", "n8n", "automation", "bot",
         "email", "sms", "whatsapp", "slack", "notion", "calendar", "gmail",
-        "trigger", "agent", "swarm",
-    ),
-    "Creative/Media": (
-        "image", "video", "audio", "ffmpeg", "blender", "3d", "shader", "canva",
-        "design", "illustration", "music", "tts", "voice", "media", "render",
-        "animation", "slide", "poster", "thumbnail", "reel", "caption", "copywriting",
+        "trigger", "agent", "swarm", "bird", "windows-mcp", "freefall", "cua",
+        "google-maps-scraper", "anoos-assistant",
     ),
     "DevOps": (
         "docker", "kubernetes", "k8s", "terraform", "ci", "cd", "github actions",
         "deploy", "netlify", "vercel", "wrangler", "cloud", "aws", "gcp", "azure",
         "linux", "security", "audit", "nginx", "dns", "ssl", "monitoring", "profiling",
-        "git", "release", "xcode",
+        "git", "release", "xcode", "cybersecurity",
     ),
+}
+
+_KNOWN_MCP_DESCRIPTIONS: Dict[str, Tuple[str, str]] = {
+    "figma_figma": ("Creative/Media", "Official Figma MCP: inspect Figma files, generate designs/diagrams/images/shaders, export assets, and map design-to-code."),
+    "figcraft": ("Creative/Media", "FigCraft MCP: create/edit UI design nodes, boards, Mermaid diagrams, visual comparisons, and export assets."),
+    "photocraft": ("Creative/Media", "PhotoCraft MCP: Photoshop automation for layer editing, smart object replacement, batch commands, and image export."),
+    "vectorcraft": ("Creative/Media", "VectorCraft MCP: Illustrator/vector automation for shapes, paths, typography, pathfinder, effects, and SVG/PNG export."),
+    "effectcraft": ("Creative/Media", "EffectCraft MCP: After Effects/motion automation for compositions, keyframes, effects, and preview frame rendering."),
+    "stitch_stitchmcp": ("Creative/Media", "Google Stitch MCP: AI UI/UX canvas, screen generation, design iteration, and project file management."),
+    "ui-ux-pro-max": ("Creative/Media", "UI/UX Pro Max MCP: generates cohesive design systems and searches curated UI/UX patterns and palettes."),
+    "taste-skill": ("Creative/Media", "Taste Skill MCP: elevates visual design craft, curates UI moments, and lints marketing/product copy."),
+    "impeccable": ("Creative/Media", "Impeccable MCP: design craft floor and visual quality playbooks for polished interfaces."),
+    "react-bits": ("Creative/Media", "React Bits MCP: curated library of animated, interactive React UI components."),
+    "gsap-skills": ("Creative/Media", "GSAP Skills MCP: high-performance GSAP web animation guides, scroll effects, and code examples."),
+    "diagram-design": ("Creative/Media", "Diagram Design MCP: structured architecture/flow diagram specifications and geometry verification."),
+    "transitions-dev": ("Creative/Media", "Transitions Dev MCP: smooth CSS and View Transitions API recipes for modern web UIs."),
+    "ui-moments": ("Creative/Media", "UI Moments MCP: micro-interaction patterns and ready-to-use interactive UI code snippets."),
+    "unslop": ("Creative/Media", "Unslop MCP: audits UI/code to eliminate generic AI-slop aesthetics and enforce original craft."),
+    "lemo-opuscar": ("Creative/Media", "Lemo Opuscar MCP: curated visual style guides and creative direction presets."),
+    "pdfcraft": ("Creative/Media", "PDFCraft MCP: PDF creation, editing, OCR, form filling, accessibility tagging, and document export."),
+    "wordcraft": ("Creative/Media", "WordCraft MCP: Word document creation, formatting, tables, page rendering, and export."),
+    "gridcraft": ("Data", "GridCraft MCP: spreadsheet/workbook editing, formulas, charts, sorting, and filtering."),
+    "notion_notion": ("Automation", "Notion MCP: search, create, and organize Notion pages, databases, meeting notes, and calendars."),
+    "bird_bird": ("Automation", "Bird MCP: omnichannel messaging automation across Email, SMS, WhatsApp, and Voice."),
+    "browser-use": ("Automation", "Browser-Use MCP: automated web browsing, login flows, DOM actions, and screenshots."),
+    "playwright-cli": ("Automation", "Playwright CLI MCP: headless browser sessions, snapshots, and end-to-end web testing."),
+    "windows-mcp": ("Automation", "Windows MCP: desktop UI automation, window control, clipboard, screenshots, and PowerShell."),
+    "agentmemory": ("General", "AgentMemory MCP: persistent cross-session memory recall, smart search, and governance."),
+    "security-audit": ("DevOps", "Security Audit MCP: structured security review guides, report schemas, and finding validation."),
+    "anthropic-cybersecurity-skills": ("DevOps", "Cybersecurity Skills MCP: curated security assessment and hardening playbooks."),
 }
 
 _RUNTIME_HINTS: Dict[str, Tuple[str, ...]] = {
@@ -330,9 +366,13 @@ def get_default_discovery_targets(workspace_root: Path) -> List[Tuple[str, Path]
     home = Path.home()
     appdata = Path(os.environ.get("APPDATA", str(home / "AppData" / "Roaming")))
     targets: List[Tuple[str, Path]] = [
-        # Antigravity
+        # Antigravity (global skills, config skills, connected MCP servers & configs)
         ("Antigravity", home / ".gemini" / "antigravity" / "skills"),
+        ("Antigravity", home / ".gemini" / "config" / "skills"),
+        ("Antigravity", home / ".gemini" / "skills"),
         ("Antigravity", home / ".gemini" / "antigravity" / "mcp_config.json"),
+        ("Antigravity", home / ".gemini" / "config" / "mcp_config.json"),
+        ("Antigravity", home / ".gemini" / "antigravity" / "mcp"),
         ("Antigravity", workspace_root / ".agent" / "skills"),
         ("Antigravity", workspace_root / ".antigravity" / "skills"),
         # Claude Code
@@ -465,6 +505,70 @@ def parse_skill_markdown(
         "synergy_with": sorted(set(declared_synergy)),
         "required_runtimes": req_runtimes,
         "errors": errors,
+    }
+
+
+def parse_mcp_server_dir(
+    server_dir: Path,
+    source_agent: str,
+) -> Optional[Dict[str, Any]]:
+    """Parse a live connected Antigravity MCP directory (`~/.gemini/antigravity/mcp/<serverName>/`)."""
+    if not server_dir.is_dir():
+        return None
+    srv_name = server_dir.name
+    try:
+        entries = list(server_dir.iterdir())
+    except OSError:
+        return None
+
+    tool_files = sorted(f.stem for f in entries if f.is_file() and f.suffix.lower() == ".json")
+    instructions_file = server_dir / "instructions.md"
+    instr_summary = ""
+    if instructions_file.is_file():
+        instr_text, err = safe_read_text(instructions_file, max_bytes=200_000)
+        if not err and instr_text:
+            instr_summary = summarize_skill_compact(srv_name, instr_text, max_summary_chars=170)
+
+    if not tool_files and not instr_summary:
+        return None
+
+    sig_blob = f"{srv_name}:{','.join(tool_files)}:{instr_summary}".encode("utf-8", errors="ignore")
+    dir_hash = sha256_bytes(sig_blob)
+
+    known = _KNOWN_MCP_DESCRIPTIONS.get(srv_name.lower())
+    sample_tools = ", ".join(tool_files[:5])
+    if known:
+        category, base_desc = known
+        summary = f"{base_desc} ({len(tool_files)} tools)" if tool_files else base_desc
+    elif instr_summary:
+        category = categorize_tool(srv_name, f"{instr_summary} {sample_tools}")
+        summary = f"{instr_summary} ({len(tool_files)} tools)" if tool_files else instr_summary
+    else:
+        category = categorize_tool(srv_name, sample_tools)
+        summary = f"Connected MCP server with {len(tool_files)} tool(s): {sample_tools}" + ("..." if len(tool_files) > 5 else "")
+
+    risk = classify_risk(f"{srv_name} {sample_tools} {summary}", kind="mcp", command=srv_name)
+    tok_est = min(3500, 600 + len(tool_files) * 45)
+    return {
+        "name": srv_name,
+        "kind": "mcp",
+        "connected": True,
+        "tool_count": len(tool_files),
+        "category": category,
+        "source_agent": source_agent,
+        "path": str(server_dir),
+        "status": "healthy",
+        "summary": summary,
+        "weight": classify_weight(tok_est),
+        "token_estimate": tok_est,
+        "sha256": dir_hash,
+        "risk": risk,
+        "injection": {"safe": True, "severity": "none", "findings": []},
+        "requires": [],
+        "conflict_with": [],
+        "synergy_with": [],
+        "required_runtimes": [],
+        "errors": [],
     }
 
 
@@ -614,9 +718,14 @@ def parse_mcp_json(
             desc += " [disabled in config]"
 
         status = "broken" if errors else ("warning" if not injection["safe"] else "healthy")
+        known_mcp = _KNOWN_MCP_DESCRIPTIONS.get(srv_name.lower())
+        if known_mcp and not errors:
+            category = known_mcp[0]
+            desc = known_mcp[1] + (" [disabled in config]" if disabled else "")
         results.append({
             "name": srv_name,
             "kind": "mcp",
+            "connected": not disabled and not errors,
             "category": category,
             "source_agent": source_agent,
             "path": str(file_path),
@@ -686,14 +795,18 @@ def analyze_tool_graph(
         tool["synergy_with"] = sorted(synergies - {t_name} - conflicts)
         tool["requires"] = sorted(requires - {t_name})
 
-        # Lightweight recommendation heuristic
+        # Lightweight recommendation heuristic (prioritize connected MCPs & design/workspace tools)
         safe_injection = bool(tool.get("injection", {}).get("safe", True))
         healthy = tool.get("status") == "healthy" and safe_injection and not missing_rt
+        is_connected_mcp = bool(tool.get("connected", False) and tool.get("kind") == "mcp")
+        is_design_tool = tool.get("category") == "Creative/Media"
         matches_lang = bool(lang_blob and any(tok in lang_blob for tok in re.findall(r"[a-z]{3,}", t_low)))
-        tool["recommended"] = bool(healthy and (matches_lang or tool["synergy_with"] or tool.get("is_new")))
-        tool["critical"] = bool(healthy and tool["recommended"] and tool.get("kind") == "mcp")
+        tool["recommended"] = bool(
+            healthy and (is_connected_mcp or is_design_tool or matches_lang or tool["synergy_with"] or tool.get("is_new"))
+        )
+        tool["critical"] = bool(healthy and is_connected_mcp)
         if tool["critical"]:
-            tool["critical_reason"] = "Live MCP integration providing authoritative runtime/schema context."
+            tool["critical_reason"] = "Live connected MCP server on your machine providing direct interactive tooling."
         if not tool.get("why_chosen"):
             if tool.get("status") == "broken":
                 tool["why_chosen"] = "Flagged during health check — fix config error before activating."
@@ -701,6 +814,10 @@ def analyze_tool_graph(
                 tool["why_chosen"] = "Blocked by Skill Injection Scanner pending manual security review."
             elif missing_rt:
                 tool["why_chosen"] = f"Requires missing local runtime(s): {', '.join(missing_rt)}."
+            elif is_connected_mcp:
+                tool["why_chosen"] = f"Actively connected {tool['category']} MCP server on your machine ({tool['source_agent']})."
+            elif is_design_tool:
+                tool["why_chosen"] = f"Installed {tool['category']} design/creative skill ready for UI, branding, or media work."
             elif tool["recommended"]:
                 tool["why_chosen"] = f"Matches workspace context ({tool['category']}) with clean health and security checks."
             else:
@@ -776,6 +893,21 @@ class PreFlightScanner:
                 found.append((agent, resolved, kind))
                 continue
 
+            # Connected Antigravity MCP server registry directory (`~/.gemini/antigravity/mcp/`)
+            if target.name == "mcp" and target.is_dir():
+                try:
+                    for srv_dir in sorted(target.iterdir()):
+                        if not srv_dir.is_dir():
+                            continue
+                        resolved_srv = srv_dir.resolve()
+                        if resolved_srv in seen_paths or is_ignored(srv_dir.name, self.ignore_patterns):
+                            continue
+                        seen_paths.add(resolved_srv)
+                        found.append((agent, resolved_srv, "mcp_dir"))
+                except OSError:
+                    pass
+                continue
+
             # Walk directory skipping heavy folders and ignored paths
             is_flat_skill_dir = target.name in ("skills", "rules")
             for dirpath, dirnames, filenames in os.walk(target):
@@ -823,6 +955,23 @@ class PreFlightScanner:
 
         for agent, fpath, kind in discovered:
             key = str(fpath)
+            if kind == "mcp_dir":
+                item = parse_mcp_server_dir(fpath, agent)
+                if not item:
+                    continue
+                file_hash = str(item["sha256"])
+                cached = old_entries.get(key)
+                if self.use_cache and cached and cached.get("sha256") == file_hash:
+                    cache_hits += 1
+                    item["is_new"] = False
+                else:
+                    cache_misses += 1
+                    item["is_new"] = True
+                new_entries[key] = {"sha256": file_hash, "items": [item]}
+                if not is_ignored(str(item.get("name", "")), self.ignore_patterns):
+                    raw_tools.append(item)
+                continue
+
             try:
                 file_hash = sha256_file(fpath)
             except OSError:
@@ -852,14 +1001,17 @@ class PreFlightScanner:
         if self.use_cache:
             self._save_cache(new_entries)
 
-        # Deduplicate by (kind, name, path) and sort by category then name
-        deduped: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
+        # Deduplicate by (kind, normalized_name) preferring connected MCP dirs / richer metadata
+        deduped: Dict[Tuple[str, str], Dict[str, Any]] = {}
         for t in raw_tools:
-            deduped[(str(t.get("kind")), str(t.get("name")), str(t.get("path")))] = t
-        tools = sorted(
-            deduped.values(),
-            key=lambda x: (CATEGORIES.index(x["category"]) if x.get("category") in CATEGORIES else 99, str(x.get("name", "")).lower()),
-        )
+            dk = (str(t.get("kind")), str(t.get("name", "")).lower())
+            existing = deduped.get(dk)
+            if existing is None or (t.get("connected") and not existing.get("connected")) or (
+                int(t.get("tool_count", 0)) > int(existing.get("tool_count", 0))
+            ):
+                deduped[dk] = t
+
+        tools = list(deduped.values())
 
         # Apply optional --only <filter>
         if only_filter:
@@ -869,7 +1021,10 @@ class PreFlightScanner:
                 if flt in str(t.get("category", "")).lower()
                 or flt in str(t.get("name", "")).lower()
                 or flt in str(t.get("source_agent", "")).lower()
+                or flt in str(t.get("summary", "")).lower()
                 or flt == str(t.get("kind", "")).lower()
+                or (flt in ("design", "creative", "ui", "ux") and t.get("category") in ("Creative/Media", "Frontend"))
+                or (flt == "connected" and t.get("connected"))
                 or (flt == "broken" and t.get("status") == "broken")
                 or (flt == "new" and t.get("is_new"))
             ]
@@ -877,9 +1032,24 @@ class PreFlightScanner:
         used_names = self.memory.get_used_tool_names()
         analyze_tool_graph(tools, env["runtimes"], used_names, project.get("languages", []))
 
-        # Assign continuous sequential numbering 1..N
+        # Smart priority ordering within each category:
+        # 1. Category order -> 2. Connected MCPs -> 3. Critical/Recommended -> 4. Healthy -> 5. Name
+        def _sort_key(x: Dict[str, Any]) -> Tuple[int, int, int, int, str]:
+            cat_idx = CATEGORIES.index(x["category"]) if x.get("category") in CATEGORIES else 99
+            status_rank = {"healthy": 0, "warning": 1, "broken": 2}.get(str(x.get("status")), 1)
+            conn_rank = 0 if x.get("connected") else 1
+            rec_rank = 0 if x.get("recommended") else 1
+            return (cat_idx, status_rank, conn_rank, rec_rank, str(x.get("name", "")).lower())
+
+        tools.sort(key=_sort_key)
+
+        # Assign continuous sequential numbering (1..N) AND per-category order (1..M)
+        cat_counters: Dict[str, int] = {}
         for idx, tool in enumerate(tools, start=1):
+            cat = str(tool.get("category", "General"))
+            cat_counters[cat] = cat_counters.get(cat, 0) + 1
             tool["index"] = idx
+            tool["category_order"] = cat_counters[cat]
 
         project["recommended_profile"] = recommend_domain_profile(project, tools)
         drift = detect_drift(tools, self.workspace_root)
@@ -901,7 +1071,7 @@ class PreFlightScanner:
         }
 
         return {
-            "preflight_version": "1.0.0",
+            "preflight_version": "1.0.1",
             "mode": "live",
             "generated_at": _utc_now(),
             "scan_duration_ms": elapsed_ms,
@@ -931,6 +1101,50 @@ def _configure_utf8_stdio() -> None:
                 pass
 
 
+def format_numbered_menu(report: Dict[str, Any]) -> str:
+    """Render a clean, categorized, continuously numbered menu with tool name, order, and purpose."""
+    tools: List[Dict[str, Any]] = report.get("tools", [])
+    summary = report.get("summary", {})
+    quota = report.get("quota", {})
+    lines: List[str] = [
+        f"PreFlight-AI v{report.get('preflight_version', '1.0.1')} — Categorized & Ranked Tool Menu",
+        f"Total: {summary.get('total_tools', len(tools))} | Healthy: {summary.get('healthy', 0)} | "
+        f"Broken: {summary.get('broken', 0)} | Connected MCPs: {sum(1 for t in tools if t.get('connected'))}",
+        f"Quota: {quota.get('meter_summary', '')} | {quota.get('rounds_summary', '')}",
+        "=" * 78,
+    ]
+    current_cat = None
+    for t in tools:
+        cat = str(t.get("category", "General"))
+        if cat != current_cat:
+            current_cat = cat
+            lines.append(f"\n[{cat}]")
+        badges: List[str] = []
+        if t.get("connected"):
+            badges.append("🔌 CONNECTED MCP")
+        if t.get("critical"):
+            badges.append("🔴 CRITICAL")
+        if t.get("recommended"):
+            badges.append("🟢 RECOMMENDED")
+        if t.get("is_new"):
+            badges.append("🆕 NEW")
+        if t.get("status") == "broken":
+            badges.append("❌ BROKEN")
+        if not t.get("injection", {}).get("safe", True):
+            badges.append("🛡️ INJECTION ALERT")
+        risk_badge = (t.get("risk") or {}).get("short_badge", "🟢 Read-Only")
+        weight = t.get("weight", "Light")
+        badge_str = " · ".join(badges + [risk_badge, f"{weight}"])
+        kind_label = str(t.get("kind", "skill")).upper()
+        lines.append(
+            f"  {t.get('index')}. {t.get('name')}  [{kind_label} · {t.get('source_agent', 'Local')}]"
+        )
+        lines.append(f"     What it does: {t.get('summary', '')}")
+        lines.append(f"     Why chosen:   {t.get('why_chosen', '')}")
+        lines.append(f"     Badges:       {badge_str}")
+    return "\n".join(lines)
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="preflight-scanner",
@@ -938,7 +1152,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--workspace", default=".", help="Workspace directory to inspect (default: current dir).")
     parser.add_argument("--paths", nargs="*", default=[], help="Additional skill or MCP paths to scan.")
-    parser.add_argument("--only", default=None, help="Filter tools by category, agent, kind, 'new', or 'broken'.")
+    parser.add_argument("--only", default=None, help="Filter tools by category, 'design', 'connected', agent, kind, 'new', or 'broken'.")
+    parser.add_argument("--menu", action="store_true", help="Print a clean categorized & numbered human-readable menu instead of raw JSON.")
     parser.add_argument("--complexity", choices=["simple", "medium", "complex"], default="medium", help="Task complexity for quota estimation.")
     parser.add_argument("--demo", action="store_true", help="Run with realistic sample data (no local agent setup needed).")
     parser.add_argument("--visual", action="store_true", help="Generate standalone dark-mode HTML dashboard (preflight-dashboard.html).")
@@ -1055,7 +1270,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         html_path = generate_visual_dashboard(report, output_path=args.output)
         report["visual_dashboard"] = str(html_path.resolve())
 
-    print(json.dumps(report, indent=2, ensure_ascii=False))
+    if args.menu:
+        print(format_numbered_menu(report))
+    else:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0
 
 

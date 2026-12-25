@@ -352,6 +352,31 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. """ + ("Verbose example
             for item in installed:
                 self.assertFalse(Path(item["destination"]).exists())
 
+    def test_connected_mcp_dir_discovery_and_menu_format(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mcp_root = root / "mcp"
+            figma_dir = mcp_root / "figma_figma"
+            figma_dir.mkdir(parents=True)
+            (figma_dir / "generate_figma_design.json").write_text("{}", encoding="utf-8")
+            (figma_dir / "get_screenshot.json").write_text("{}", encoding="utf-8")
+
+            scanner = PreFlightScanner(
+                workspace_root=root,
+                extra_paths=[mcp_root],
+                use_cache=False,
+                include_default_paths=False,
+            )
+            report = scanner.scan(only_filter="design")
+            self.assertEqual(len(report["tools"]), 1)
+            tool = report["tools"][0]
+            self.assertEqual(tool["name"], "figma_figma")
+            self.assertEqual(tool["category"], "Creative/Media")
+            self.assertTrue(tool["connected"])
+            self.assertEqual(tool["index"], 1)
+            self.assertEqual(tool["category_order"], 1)
+            self.assertIn("Figma MCP", tool["summary"])
+
     def test_cli_demo_smoke(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(REPO_ROOT / "core" / "scanner.py"), "--demo"],

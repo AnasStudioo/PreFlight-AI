@@ -1,7 +1,7 @@
 ---
 name: preflight-ai
 description: Zero-config, offline-capable cross-agent pre-flight scanner, security auditor, quota router, and interactive tool selector for Antigravity, Claude Code, Codex, and Cursor.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # PreFlight-AI v1.0 — Master Agent Protocol
@@ -47,22 +47,28 @@ Automatically activate this skill before starting or modifying a project wheneve
 
 ---
 
-## Step 3 — Grouped & Numbered Interactive Tool Menu
-Present discovered tools grouped by category (`Frontend`, `Backend`, `Data`, `Automation`, `Creative/Media`, `DevOps`, `General`) using **continuous sequential numbering** (`1.`, `2.`, `3.`, … even for 100+ tools).
+## Step 3 — Grouped, Ranked & Numbered Interactive Tool Menu (MANDATORY FORMAT)
+Base your recommendations **strictly on the user's real connected MCP servers and installed skills** returned by `scanner.py` (never suggest generic unlinked tools when the user has real connected tools!).
 
-For each item show:
-- **Number & Name**
-- **Concise Comprehensive Summary** + `(Why chosen: ...)`
-- **Visual Badges:**
-  - `🔴 [CRITICAL - 90%+ Impact]` *(with brief reason)*
-  - `🟢 [RECOMMENDED]`
-  - `🆕 [NEWLY DETECTED]`
-  - `⚠️ [CONFLICT WITH #X]` / `⛓️ [REQUIRES #X]` / `🔗 [SYNERGY WITH #X]`
-  - `❌ [BROKEN / NEEDS FIX]` *(include exact file:line error)*
-  - `🛡️ [INJECTION ALERT]` *(if `injection.safe` is false — do NOT recommend)*
-  - Security: `🟢 Read-Only` / `🟡 File Write` / `🔴 Exec/Net`
-  - Weight: `⚡ Light` / `⚖️ Medium` / `🏋️ Heavy`
-- Add `💡 [MISSING GAP]` if a critical project capability lacks an installed tool.
+**Mandatory Design & Connected-Tools Rule:**
+- Always include the user's connected **Design / UI / Creative** MCPs and skills (e.g., `figma_figma`, `figcraft`, `photocraft`, `vectorcraft`, `effectcraft`, `stitch_StitchMCP`, `canva`, `ui-ux-pro-max`, `taste-skill`, `react-bits`, `gsap-skills`, `impeccable`, `diagram-design`, `transitions-dev`, `ui-moments`, `unslop`, `pdfcraft`, `wordcraft`) whenever the project involves UI, branding, company identity, websites, apps, presentations, or visual media.
+- Order tools by **priority within each category** (`🔌 CONNECTED MCP` & `🔴 CRITICAL` first → `🟢 RECOMMENDED` → `🆕 NEW` → other healthy tools → `❌ BROKEN`), using **continuous sequential numbering** (`1.`, `2.`, `3.`, … even for 100+ tools).
+
+For **EVERY** listed item, you MUST clearly show all 4 fields:
+1. **Sequential Number & Exact Tool Name** (`1. figma_figma` `[MCP · Connected]` or `2. canva-instagram-post` `[Skill]`)
+2. **What It Does** — 1–2 clear, concrete sentences explaining what the tool actually does (translated into the user's exact language).
+3. **Why Chosen** — `(Why chosen: ...)` tied directly to the user's current project/company goal.
+4. **Visual Badges:**
+   - `🔌 [CONNECTED MCP]` *(actively linked on the user's machine)*
+   - `🔴 [CRITICAL - 90%+ Impact]` *(with brief reason)*
+   - `🟢 [RECOMMENDED]`
+   - `🆕 [NEWLY DETECTED]`
+   - `⚠️ [CONFLICT WITH #X]` / `⛓️ [REQUIRES #X]` / `🔗 [SYNERGY WITH #X]`
+   - `❌ [BROKEN / NEEDS FIX]` *(include exact file:line error)*
+   - `🛡️ [INJECTION ALERT]` *(if `injection.safe` is false — do NOT recommend)*
+   - Security: `🟢 Read-Only` / `🟡 File Write` / `🔴 Exec/Net`
+   - Weight: `⚡ Light` / `⚖️ Medium` / `🏋️ Heavy`
+- Add `💡 [MISSING GAP]` only if a key project capability truly lacks any installed/connected tool.
 - Display **Quota % Meter** (`quota.meter_summary`), **Complexity & Rounds Meter** (`quota.rounds_summary`), any Over-Engineering/Budget alerts, and the **Consent-First Model Routing Suggestion**.
   - **STRICT RULE:** NEVER switch models automatically. Always ask explicit user permission first, and proactively warn if quota is running low.
 

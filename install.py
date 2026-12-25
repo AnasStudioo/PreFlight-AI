@@ -36,7 +36,7 @@ IGNORE_PATTERNS = shutil.ignore_patterns(
 )
 
 
-def get_agent_targets(home: Path | None = None) -> Dict[str, Dict[str, Path]]:
+def get_agent_targets(home: Path | None = None) -> Dict[str, Dict[str, object]]:
     """Return known agent base and skill destination paths."""
     base_home = Path(home) if home else Path.home()
     return {
@@ -44,21 +44,25 @@ def get_agent_targets(home: Path | None = None) -> Dict[str, Dict[str, Path]]:
             "label": "Antigravity",
             "detect_root": base_home / ".gemini" / "antigravity",
             "skills_dir": base_home / ".gemini" / "antigravity" / "skills",
+            "extra_skills_dirs": [base_home / ".gemini" / "config" / "skills"],
         },
         "claude": {
             "label": "Claude Code",
             "detect_root": base_home / ".claude",
             "skills_dir": base_home / ".claude" / "skills",
+            "extra_skills_dirs": [],
         },
         "codex": {
             "label": "Codex",
             "detect_root": base_home / ".codex",
             "skills_dir": base_home / ".codex" / "skills",
+            "extra_skills_dirs": [],
         },
         "cursor": {
             "label": "Cursor",
             "detect_root": base_home / ".cursor",
             "skills_dir": base_home / ".cursor" / "skills",
+            "extra_skills_dirs": [],
         },
     }
 
@@ -113,15 +117,21 @@ def install_preflight(
         if agent_key not in targets:
             continue
         meta = targets[agent_key]
-        dest = meta["skills_dir"] / SKILL_SLUG
-        if not dry_run:
-            _copy_skill_payload(dest, use_symlink=use_symlink)
-        results.append({
-            "agent": str(meta["label"]),
-            "key": agent_key,
-            "destination": str(dest),
-            "mode": "dry-run" if dry_run else ("symlink" if dest.is_symlink() else "copy"),
-        })
+        dest_dirs = [Path(meta["skills_dir"]) / SKILL_SLUG]
+        for extra_dir in meta.get("extra_skills_dirs", []):
+            extra_path = Path(extra_dir)
+            if extra_path.exists() or extra_path.parent.exists():
+                dest_dirs.append(extra_path / SKILL_SLUG)
+
+        for dest in dest_dirs:
+            if not dry_run:
+                _copy_skill_payload(dest, use_symlink=use_symlink)
+            results.append({
+                "agent": str(meta["label"]),
+                "key": agent_key,
+                "destination": str(dest),
+                "mode": "dry-run" if dry_run else ("symlink" if dest.is_symlink() else "copy"),
+            })
     return results
 
 
@@ -137,18 +147,21 @@ def uninstall_preflight(
         if agent_key not in targets:
             continue
         meta = targets[agent_key]
-        dest = meta["skills_dir"] / SKILL_SLUG
-        if dest.exists() or dest.is_symlink():
-            if not dry_run:
-                if dest.is_symlink() or dest.is_file():
-                    dest.unlink()
-                else:
-                    shutil.rmtree(dest)
-            removed.append({
-                "agent": str(meta["label"]),
-                "destination": str(dest),
-                "status": "would-remove" if dry_run else "removed",
-            })
+        dest_dirs = [Path(meta["skills_dir"]) / SKILL_SLUG] + [
+            Path(d) / SKILL_SLUG for d in meta.get("extra_skills_dirs", [])
+        ]
+        for dest in dest_dirs:
+            if dest.exists() or dest.is_symlink():
+                if not dry_run:
+                    if dest.is_symlink() or dest.is_file():
+                        dest.unlink()
+                    else:
+                        shutil.rmtree(dest)
+                removed.append({
+                    "agent": str(meta["label"]),
+                    "destination": str(dest),
+                    "status": "would-remove" if dry_run else "removed",
+                })
     return removed
 
 
