@@ -1,0 +1,30 @@
+# PreFlight-AI Exclusion Rules (.preflightignore)
+# Supports glob patterns matching directories, filenames, skill names, or MCP names.
+
+# Heavy / generated build directories
+node_modules
+.git
+venv
+.venv
+__pycache__
+dist
+build
+.next
+.nuxt
+target
+coverage
+.cache
+.preflight
+
+# Sensitive / secret files (also hard-blocked by Privacy-First Guard)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credential*
+
+# Example: ignore noisy or deprecated local tools by name
+# legacy-unused-skill
+# experimental-mcp-*

@@ -1,0 +1,40 @@
+name: PreFlight-AI CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }} · Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, windows-latest, macos-latest ]
+        python-version: [ "3.10", "3.12" ]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify CLI demo mode
+        run: python core/scanner.py --demo
+
+      - name: Verify visual HTML dashboard generation
+        run: |
+          python core/scanner.py --demo --visual
+          python -c "from pathlib import Path; p = Path('preflight-dashboard.html'); assert p.exists() and p.stat().st_size > 2000"
+
+      - name: Verify installer dry-run
+        run: python install.py --all --dry-run
