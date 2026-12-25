@@ -36,6 +36,8 @@ As developers and creators install dozens of AI skills and MCP servers across to
 
 ## ⚡ Quick Start
 
+> 💡 **macOS / Linux tip:** Use `python3` instead of `python` if your shell does not alias `python` to Python 3.
+
 ```bash
 # 1. Clone the repository
 git clone https://github.com/AnasStudioo/PreFlight-AI.git
