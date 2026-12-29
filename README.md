@@ -80,8 +80,16 @@ PreFlight-AI works in the user's exact language and dialect (**Arabic, English, 
 # Live cross-agent scan of local Skills & MCPs
 python core/scanner.py
 
-# Filter by category, kind, agent, 'new', or 'broken'
-python core/scanner.py --only frontend
+# Clean categorized & sequentially numbered menu output
+python core/scanner.py --menu
+
+# Directly invoke/load ANY local skill or MCP by name (bypasses `/` slash-menu limits!)
+python core/scanner.py --load impeccable
+python core/scanner.py --load taste --task "audit landing page UI"
+
+# Filter by category, 'design', 'connected', kind, agent, 'new', or 'broken'
+python core/scanner.py --only design
+python core/scanner.py --only connected
 python core/scanner.py --only broken
 
 # Generate offline interactive dark-mode HTML dashboard

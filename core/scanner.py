@@ -28,7 +28,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from core.memory import MemoryStore
-from core.slicer import estimate_tokens, strip_frontmatter, summarize_skill_compact
+from core.slicer import estimate_tokens, slice_skill_instructions, strip_frontmatter, summarize_skill_compact
 from modules.git_context import detect_drift, detect_project_mode, detect_versions, inspect_git
 from modules.quota_router import estimate_quota, generate_handoff_brief, recommend_model_routing
 from modules.security import (
@@ -1071,7 +1071,7 @@ class PreFlightScanner:
         }
 
         return {
-            "preflight_version": "1.0.1",
+            "preflight_version": "1.0.2",
             "mode": "live",
             "generated_at": _utc_now(),
             "scan_duration_ms": elapsed_ms,
@@ -1089,6 +1089,111 @@ class PreFlightScanner:
             "model_routing": routing,
             "summary": summary,
             "tools": tools,
+        }
+
+
+    def find_and_load_skill(
+        self,
+        query: str,
+        task_query: str = "",
+        full: bool = False,
+    ) -> Dict[str, Any]:
+        """Directly locate and load ANY local skill or connected MCP by name,
+        bypassing IDE/chat `/` slash-menu visibility limits.
+        """
+        q = query.strip().lower().lstrip("/")
+        if not q:
+            return {"found": False, "error": "Empty skill query."}
+
+        report = self.scan()
+        tools: List[Dict[str, Any]] = report.get("tools", [])
+
+        scored: List[Tuple[int, Dict[str, Any]]] = []
+        q_tokens = set(re.findall(r"[a-z0-9\u0600-\u06FF]+", q))
+        for t in tools:
+            name_low = str(t.get("name", "")).lower()
+            summary_low = str(t.get("summary", "")).lower()
+            score = 0
+            if name_low == q:
+                score = 100
+            elif name_low.startswith(q):
+                score = 80
+            elif q in name_low:
+                score = 65
+            else:
+                name_tokens = set(re.findall(r"[a-z0-9\u0600-\u06FF]+", name_low))
+                overlap = len(q_tokens & name_tokens)
+                if overlap:
+                    score = 35 + overlap * 10
+                elif q in summary_low:
+                    score = 20
+            if score > 0:
+                # Prefer healthy skills/MCPs slightly on ties
+                if t.get("status") == "healthy":
+                    score += 2
+                scored.append((score, t))
+
+        if not scored:
+            return {
+                "found": False,
+                "query": query,
+                "error": f"No local skill or connected MCP matching '{query}' was found on disk.",
+                "hint": "Run without --load to list all discovered local skills and connected MCPs.",
+            }
+
+        scored.sort(key=lambda pair: (-pair[0], str(pair[1].get("name", "")).lower()))
+        best = scored[0][1]
+        alternatives = [
+            {"name": item["name"], "kind": item["kind"], "category": item["category"], "path": item["path"]}
+            for _, item in scored[1:6]
+        ]
+
+        path_obj = Path(str(best.get("path", "")))
+        instructions = ""
+        savings_pct = 0.0
+
+        if best.get("kind") == "skill" and path_obj.is_file():
+            raw_text, err = safe_read_text(path_obj)
+            if err or raw_text is None:
+                return {"found": False, "query": query, "error": err or "Unable to read skill file."}
+            if full:
+                instructions = raw_text
+            else:
+                sliced = slice_skill_instructions(raw_text, task_query=task_query, max_sections=6, minify=True)
+                instructions = str(sliced["sliced_text"])
+                savings_pct = float(sliced["savings_percent"])
+        elif path_obj.is_dir():
+            instr_file = path_obj / "instructions.md"
+            tool_names = sorted(f.stem for f in path_obj.iterdir() if f.is_file() and f.suffix.lower() == ".json")
+            parts = [f"# Connected MCP: {best['name']}", f"Summary: {best.get('summary', '')}"]
+            if instr_file.is_file():
+                raw_instr, err = safe_read_text(instr_file, max_bytes=200_000)
+                if not err and raw_instr:
+                    parts.append(raw_instr if full else str(slice_skill_instructions(raw_instr, task_query=task_query)["sliced_text"]))
+            if tool_names:
+                parts.append(f"Available MCP tools ({len(tool_names)}): " + ", ".join(tool_names[:40]))
+            instructions = "\n\n".join(parts)
+        else:
+            instructions = f"MCP Config Entry: {best.get('name')} — {best.get('summary', '')}"
+
+        return {
+            "found": True,
+            "query": query,
+            "bypassed_slash_menu": True,
+            "matched": {
+                "name": best.get("name"),
+                "kind": best.get("kind"),
+                "category": best.get("category"),
+                "source_agent": best.get("source_agent"),
+                "path": best.get("path"),
+                "connected": bool(best.get("connected", False)),
+                "status": best.get("status"),
+                "summary": best.get("summary"),
+                "risk": best.get("risk"),
+            },
+            "token_savings_percent": savings_pct,
+            "instructions": instructions,
+            "alternatives": alternatives,
         }
 
 
@@ -1154,6 +1259,9 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--paths", nargs="*", default=[], help="Additional skill or MCP paths to scan.")
     parser.add_argument("--only", default=None, help="Filter tools by category, 'design', 'connected', agent, kind, 'new', or 'broken'.")
     parser.add_argument("--menu", action="store_true", help="Print a clean categorized & numbered human-readable menu instead of raw JSON.")
+    parser.add_argument("--load", default=None, help="Directly locate and load any local skill or connected MCP by name (bypasses `/` slash menu).")
+    parser.add_argument("--task", default="", help="Optional task context used by --load to slice only relevant sections.")
+    parser.add_argument("--full", action="store_true", help="Return full unsliced skill content when using --load.")
     parser.add_argument("--complexity", choices=["simple", "medium", "complex"], default="medium", help="Task complexity for quota estimation.")
     parser.add_argument("--demo", action="store_true", help="Run with realistic sample data (no local agent setup needed).")
     parser.add_argument("--visual", action="store_true", help="Generate standalone dark-mode HTML dashboard (preflight-dashboard.html).")
@@ -1205,6 +1313,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         memory.import_profile(Path(args.import_profile), merge=True)
         print(json.dumps({"action": "import_profile", "status": "merged"}, indent=2))
         return 0
+
+    if args.load:
+        scanner = PreFlightScanner(
+            workspace_root=workspace,
+            extra_paths=args.paths,
+            use_cache=not args.no_cache,
+        )
+        loaded = scanner.find_and_load_skill(args.load, task_query=args.task, full=args.full)
+        print(json.dumps(loaded, indent=2, ensure_ascii=False))
+        return 0 if loaded.get("found") else 1
 
     if args.demo:
         report = generate_demo_report()

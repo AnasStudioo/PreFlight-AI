@@ -377,6 +377,31 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. """ + ("Verbose example
             self.assertEqual(tool["category_order"], 1)
             self.assertIn("Figma MCP", tool["summary"])
 
+    def test_direct_skill_load_bypasses_slash_menu(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skills_dir = root / "hidden_skills" / "arabic-typography-pro"
+            skills_dir.mkdir(parents=True)
+            (skills_dir / "SKILL.md").write_text(
+                "---\nname: arabic-typography-pro\ndescription: Curated Arabic Google Fonts pairings.\n---\n"
+                "# Rules\nUse IBM Plex Sans Arabic or Cairo with dir='rtl'.\n",
+                encoding="utf-8",
+            )
+            scanner = PreFlightScanner(
+                workspace_root=root,
+                extra_paths=[root / "hidden_skills"],
+                use_cache=False,
+                include_default_paths=False,
+            )
+            loaded = scanner.find_and_load_skill("arabic-typography", task_query="Google Fonts")
+            self.assertTrue(loaded["found"])
+            self.assertTrue(loaded["bypassed_slash_menu"])
+            self.assertEqual(loaded["matched"]["name"], "arabic-typography-pro")
+            self.assertIn("IBM Plex Sans Arabic", loaded["instructions"])
+
+            missing = scanner.find_and_load_skill("totally-nonexistent-skill-xyz")
+            self.assertFalse(missing["found"])
+
     def test_cli_demo_smoke(self) -> None:
         proc = subprocess.run(
             [sys.executable, str(REPO_ROOT / "core" / "scanner.py"), "--demo"],
